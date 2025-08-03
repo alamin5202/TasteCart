@@ -1,0 +1,249 @@
+{% extends 'kits/base.html' %}
+{% load static %}
+
+{% block content %}
+  <div class="min-h-screen flex flex-col">
+    <div class="flex-grow max-w-7xl mx-auto px-4 py-10 w-full">
+      <!-- Hero Section -->
+      <section class="bg-red-50 mt-8 rounded-lg flex flex-col md:flex-row items-center justify-between p-8 md:p-16">
+        <div class="md:w-1/2 space-y-6 text-center md:text-left">
+          <p class="text-red-500 font-semibold text-lg">Good Food Good Mood</p>
+          <h1 class="text-4xl sm:text-5xl font-bold leading-tight">We Are Best In <span class="text-red-500">FOOD</span> Delivery</h1>
+          <p class="text-gray-600 max-w-lg mx-auto md:mx-0">Delivered on time with the largest network of active food delivery riders. TasteCart is the best, always on time.</p>
+          <div class="flex flex-col sm:flex-row justify-center md:justify-start space-y-3 sm:space-y-0 sm:space-x-4">
+            <a href="{% url 'restaurants_view' %}"><button class="bg-red-500 text-white px-6 py-2 rounded hover:bg-red-600 transition">Order Now</button></a>
+            <button class="flex items-center text-red-500 hover:underline transition">
+              <span>How it works</span>
+              <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+          <div class="flex justify-center md:justify-start space-x-8 mt-6 text-gray-700">
+            <div>
+              <p class="text-xl font-bold">4000+</p>
+              <p class="text-sm">Customers</p>
+            </div>
+            <div>
+              <p class="text-xl font-bold">70509+</p>
+              <p class="text-sm">Deliveries</p>
+            </div>
+            <div>
+              <p class="text-xl font-bold">12k+</p>
+              <p class="text-sm">Ratings</p>
+            </div>
+          </div>
+        </div>
+        <div class="md:w-1/2 mt-8 md:mt-0 flex justify-center">
+          <img src="{% static 'img/delivery.jfif' %}" alt="Delivery Person" class="rounded-lg shadow-lg" />
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="py-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Chill At Home, <span class="text-red-500">We Will Take Care</span></h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div class="p-6 rounded-lg hover:shadow-lg transition">
+            <div class="text-red-500 text-5xl mb-4">🚀</div>
+            <h3 class="font-semibold mb-2">Fastest Delivery</h3>
+            <p class="text-gray-600">Best quality food with amazing offers.</p>
+          </div>
+          <div class="p-6 rounded-lg hover:shadow-lg transition">
+            <div class="text-red-500 text-5xl mb-4">🛒</div>
+            <h3 class="font-semibold mb-2">Easy to Order</h3>
+            <p class="text-gray-600">Quick and simple ordering process.</p>
+          </div>
+          <div class="p-6 rounded-lg hover:shadow-lg transition">
+            <div class="text-red-500 text-5xl mb-4">🗺️</div>
+            <h3 class="font-semibold mb-2">Wide Coverage</h3>
+            <p class="text-gray-600">Fast delivery in many locations.</p>
+          </div>
+          <div class="p-6 rounded-lg hover:shadow-lg transition">
+            <div class="text-red-500 text-5xl mb-4">🍽️</div>
+            <h3 class="font-semibold mb-2">160+ Dishes</h3>
+            <p class="text-gray-600">Enjoy a wide variety of cuisines.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Top Rated Menu Items -->
+      <section class="bg-gradient-to-r from-white to-gray-100 px-6 py-10 font-sans">
+        <!-- Header -->
+        <div class="text-center mb-10">
+          <h1 class="text-3xl font-semibold">
+            Enjoy The Best <span class="text-red-500 font-bold">Menu</span> And Get <br />
+            Your Favourite <span class="text-pink-600 font-bold">Food</span>
+          </h1>
+          <p class="text-gray-600 mt-4">Top rated dishes from our restaurants</p>
+        </div>
+
+        <!-- Menu Items Grid -->
+        {% if menu_items %}
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 max-w-7xl mx-auto">
+            {% for item in menu_items %}
+              <div class="bg-white rounded-xl shadow p-4 hover:shadow-lg transition">
+                <img src="{% if item.image %}
+                    {{ item.image.url }}
+                  {% else %}
+                    
+                  https://via.placeholder.com/300x200?text={{ item.item_name }}
+                  {% endif %}"
+                  alt="{{ item.item_name }}"
+                  class="rounded-xl mb-4 w-full h-48 object-cover" />
+                <h2 class="text-lg font-semibold">{{ item.item_name }}</h2>
+                <p class="text-sm text-gray-500 mb-2">{{ item.restaurant.restaurant_name }}</p>
+                <div class="flex items-center mb-2">
+                  <span class="text-yellow-500">⭐️</span>
+                  <span class="text-sm text-gray-600 ml-1">{{ item.rating }}</span>
+                </div>
+                <div class="text-xl font-bold mb-2">৳{{ item.price }}</div>
+                <a href="{% url 'restaurant_view' item.restaurant.slug %}" class="block"><button class="w-full px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition">View Restaurant</button></a>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="text-center py-16">
+            <p class="text-gray-500 text-lg">No top-rated menu items available at the moment.</p>
+            <a href="{% url 'restaurants_view' %}" class="mt-4 inline-block bg-red-500 text-white px-6 py-3 rounded-lg hover:bg-red-600 transition">Browse Restaurants</a>
+          </div>
+        {% endif %}
+
+        <!-- View All Button -->
+        {% if menu_items %}
+          <div class="flex justify-center mt-10">
+            <a href="{% url 'menu' %}" class="bg-red-500 text-white px-8 py-3 rounded-lg hover:bg-red-600 transition font-semibold">View All Menu Items</a>
+          </div>
+        {% endif %}
+      </section>
+
+      <!-- Testimonials -->
+      <section class="bg-gradient-to-r from-white to-gray-100 py-16 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+          <!-- Left Section -->
+          <div>
+            <h2 class="text-3xl font-bold leading-snug mb-6">
+              What Are The<br />
+              <span class="text-red-500">Consumer</span> Saying<br />
+              About Us
+            </h2>
+            <div class="flex items-center space-x-2">
+              <div class="flex -space-x-2">
+                <img src="https://i.pravatar.cc/40?img=1" class="w-10 h-10 rounded-full border-2 border-white" />
+                <img src="https://i.pravatar.cc/40?img=2" class="w-10 h-10 rounded-full border-2 border-white" />
+                <img src="https://i.pravatar.cc/40?img=3" class="w-10 h-10 rounded-full border-2 border-white" />
+                <img src="https://i.pravatar.cc/40?img=4" class="w-10 h-10 rounded-full border-2 border-white" />
+                <div class="w-10 h-10 bg-red-500 text-white rounded-full flex items-center justify-center text-sm font-semibold border-2 border-white">+</div>
+              </div>
+              <span class="text-gray-600 text-sm">12k+ Review</span>
+            </div>
+          </div>
+
+          <!-- Testimonial Cards -->
+          <div class="bg-white rounded-2xl shadow p-6">
+            <div class="flex items-center space-x-4 mb-2">
+              <img src="https://i.pravatar.cc/40?img=5" class="w-12 h-12 rounded-full" />
+              <div>
+                <h3 class="font-semibold">David Salsa</h3>
+                <p class="text-sm text-gray-500">Park Street, L/k-2, USA</p>
+                <div class="text-yellow-400 text-sm mt-1">⭐⭐⭐⭐☆</div>
+              </div>
+            </div>
+            <p class="text-gray-700 text-sm mb-4">"What an amazing service I had. I have ordered food for our family by TasteCart delivery. The food was delivered within 20 minutes and it was hot and very fresh cooked, as well as the delivery man was very nice and humble. I highly recommend them."</p>
+            <div class="text-gray-400 text-xs flex items-center space-x-1">
+              <span>🕒</span><span>2 days ago</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow p-6">
+            <div class="flex items-center space-x-4 mb-2">
+              <img src="https://i.pravatar.cc/40?img=6" class="w-12 h-12 rounded-full" />
+              <div>
+                <h3 class="font-semibold">Lucia Martina</h3>
+                <p class="text-sm text-gray-500">Park Street, L/k-2, USA</p>
+                <div class="text-yellow-400 text-sm mt-1">⭐⭐⭐⭐☆</div>
+              </div>
+            </div>
+            <p class="text-gray-700 text-sm mb-4">"An amazing service! I had ordered food for our family by TasteCart food delivery. The food was delivered within 20 minutes and it was hot and very fresh cooked, as well as the delivery man was very nice and humble. I highly recommend them."</p>
+            <div class="text-gray-400 text-xs flex items-center space-x-1">
+              <span>🕒</span><span>A Week ago</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Promo Section -->
+      <section class="bg-gradient-to-r from-white to-pink-50 py-16 px-6">
+        <div class="max-w-6xl mx-auto bg-white rounded-2xl shadow-md px-8 py-14 flex flex-col md:flex-row justify-between items-center relative">
+          <div class="text-center md:text-left space-y-6">
+            <h2 class="text-3xl md:text-4xl font-extrabold leading-snug">
+              Never Feel Hungry! Are You Ready<br />
+              To <span class="text-red-500">Order Your Food</span>?
+            </h2>
+            <div class="flex justify-center md:justify-start gap-4">
+              <a href="{% url 'restaurants_view' %}"><button class="bg-red-500 text-white px-6 py-3 rounded-md shadow hover:bg-red-600 transition">Order Now</button></a>
+              <button class="border border-red-500 text-red-500 px-6 py-3 rounded-md hover:bg-red-50 transition">Stay in Touch</button>
+            </div>
+          </div>
+          <div class="mt-10 md:mt-0 relative">
+            <div class="border-dashed border-2 border-red-400 p-6 rounded-lg text-center shadow bg-white">
+              <p class="text-2xl font-extrabold text-red-500">20% OFF</p>
+              <p class="text-gray-600 mt-1 text-sm">
+                on <br />
+                The first order <br />
+                <span class="font-bold text-gray-800">FOOD</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t py-12 mt-auto w-full">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-gray-700">
+          <div>
+            <h3 class="text-2xl font-bold text-red-500 mb-4">TasteCart</h3>
+            <p class="text-sm mb-4">Delivered on time with the largest network of active food delivery riders.</p>
+            <div class="flex space-x-4">
+              <a href="#" class="hover:text-red-500 transition"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" class="w-5 h-5" /></a>
+              <a href="#" class="hover:text-red-500 transition"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png" class="w-5 h-5" /></a>
+              <a href="#" class="hover:text-red-500 transition"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384062.png" class="w-5 h-5" /></a>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-3">Get in Touch</h4>
+            <p>Park Street, L-62, USA</p>
+            <p>tastecartworld@email.com</p>
+            <p>+1 654 4253 8883</p>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-3">Quick Links</h4>
+            <ul class="space-y-2">
+              <li>
+                <a href="{% url 'menu' %}" class="hover:text-red-500 transition">Menu</a>
+              </li>
+              <li>
+                <a href="{% url 'restaurants_view' %}" class="hover:text-red-500 transition">Restaurants</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-red-500 transition">Contact</a>
+              </li>
+              <li>
+                <a href="{% url "about" %}" class="hover:text-red-500 transition">About us</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-3">Subscribe Our Newsletter</h4>
+            <form class="space-y-3">
+              <input type="email" placeholder="Enter your email" class="w-full px-4 py-2 border rounded focus:ring-red-400 focus:ring-2 transition" />
+              <button type="submit" class="w-full bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 transition">Subscribe</button>
+            </form>
+          </div>
+        </div>
+        <div class="text-center text-gray-500 text-sm mt-8 pt-8 border-t">© 2025 TasteCart. All rights reserved.</div>
+      </div>
+    </footer>
+  </div>
+{% endblock %}
